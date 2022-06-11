@@ -11,7 +11,7 @@ _(Command sections are marked as **[COMMAND]** in the config comments.)_
 
 ```yaml
 Commands_Section:
-  - '[CONSOLE] say Hello all from %player%!' # Command will be dispatched by the server.
+  - '[CONSOLE] say Hello all from %player_name%!' # Command will be dispatched by the server.
   - 'spawn' # Command will be dispatched by the player.
 ```
 
