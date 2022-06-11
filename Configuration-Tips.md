@@ -4,14 +4,25 @@ To include a hex color in your text or message, simply put the hex color code, l
 Example_Message_2: '#ff00ffHello!'
 ```
 
-# Scalable Options
-Scalable options are meant to have a dynamic value. It will be calculated `N` times (depends on the placeholder) and for each `N` it will have its own value.
+# Command Sections
+Command sections allows you to execute your custom commands. If commands are supposed to be executed on/per a player, use `%player_name%` placeholder for a player name, or any placeholder from **PlaceholderAPI**. To execute a command by the server, add the `[CONSOLE]` prefix to it.
 
-_(Scalable options are marked as **[SCALABLE]** in the config comments.)_
+_(Command sections are marked as **[COMMAND]** in the config comments.)_
+
+```yaml
+Commands_Section:
+  - '[CONSOLE] say Hello all from %player%!' # Command will be dispatched by the server.
+  - 'spawn' # Command will be dispatched by the player.
+```
+
+# Scalable Sections
+Scalable sections are meant to have a dynamic value. It will be calculated `N` times (depends on the placeholder) and for each `N` it will have its own value.
+
+_(Scalable sections are marked as **[SCALABLE]** in the config comments.)_
 
 Let's say we have an object that has levels from `1` to `10`. It has a placeholder `%level%`. Now we can use that placeholder in this scalable option with some math expressions to calculate `10` different values, where each level has it's own value.
 
-There are 2 ways of using these options:
+There are 2 ways of using these sections:
 * **Single Expression**: Simply put a math expression or just a raw value.
   ```yaml
   Scalable: '1.0 + %level%' # Will be calculated 10 times, where %level% placeholder will be replaced with values 1-10
@@ -27,10 +38,10 @@ There are 2 ways of using these options:
   '10': '100.0' # This expression will be used for levels 10 and above.
   ```
 
-# Item Options
+# Item Sections
 The following options allows you to customize items for your needs.
 
-_(Item options are marked as **[ITEM]** in config comments.)_
+_(Item sections are marked as **[ITEM]** in config comments.)_
 
 * **Material**: Defines item material. If material is not provided or material is AIR, no item will be appeared in game.
   ```yaml
