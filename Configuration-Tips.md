@@ -30,6 +30,8 @@ There are 2 ways of using these options:
 # Item Options
 The following options allows you to customize items for your needs.
 
+_(Item options are marked as **[ITEM]** in config comments.)_
+
 * **Material**: Defines item material. If material is not provided or material is AIR, no item will be appeared in game.
   ```yaml
   Item_Example:
