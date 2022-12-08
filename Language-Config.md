@@ -57,8 +57,8 @@ You can use only one **Hover** and **Click** option for each JSON message part.
   ```
 
 **JSON Click Options:**
-* **Run Command**. Force player to run a command or send a chat message.  
-  <s>To make it run a command, add a slash / to it. Otherwise a chat message will be sent.</s> No longer works since 1.19.
+* **Run Command**. Force player to run a command <s>or send a chat message</s> (No longer works since 1.19).  
+  To make it run a command, add a slash / to it. <s>Otherwise a chat message will be sent.</s>
   ```yaml
   Test_Message: '{json: ~runCommand: /spawn;}&eClick Me!{end-json}'
   ```
