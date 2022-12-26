@@ -9,7 +9,7 @@ Use the following pattern before the message to set options: `<! option1:"value"
 
 **List of Options:**
 * **Type**. Sets the message output type.  
-  Allowed values: `chat`, `none`, `actiob_bar`, `titles`. If this option is missed, `chat` type will be used.
+  Allowed values: `chat`, `none`, `action_bar`, `titles`. If this option is missed, `chat` type will be used.
   ```yaml
   Test_Message: '<! type:"action_bar" !>&eHello!'
   ```
