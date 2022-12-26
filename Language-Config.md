@@ -5,31 +5,29 @@ To create a new language config, use the following filename pattern: `messages_`
 
 # Message Options
 For almost every message (except a few special ones) you can set options to change it for your needs.  
-Use the following pattern before the message to set options: `{message: ~option1: value; ~option2: value;}`, Where `option1` and `option2` are option names, and `value` is option value. Note, that every option starts with a **tilde (~)** prefix and ends with a **semicolon (;)**.
+Use the following pattern before the message to set options: `<! option1:"value" option2:"value" !>`, Where `option1` and `option2` are option names, and `value` is option value. Note, that every option value must be in **quotes (double " ", or single ones ' ')**. For YAML files it's more clear to use double quotes, as they don't have to be escaped like single ones.
 
 **List of Options:**
 * **Type**. Sets the message output type.  
-  Allowed values: `CHAT`, `NONE`, `ACTION_BAR`, `TITLES`. If this option is missed, `CHAT` type will be used.
+  Allowed values: `chat`, `none`, `actiob_bar`, `titles`. If this option is missed, `chat` type will be used.
   ```yaml
-  Test_Message: '{message: ~type: ACTION_BAR;}&eHello!'
+  Test_Message: '<! type:"action_bar" !>&eHello!'
+  ```
+  For `titles` type, you have to provide times (fade in, stay, fade out):
+  ```yaml
+  Test_Message: '<! type:"titles:20:60:20" !>&eHello!'
   ```
 
 * **Prefix**. Sets if message will have a plugin prefix.  
   By default, every message will have a plugin prefix until you set prefix option to false.
   ```yaml
-  Test_Message: '{message: ~prefix: false;}&eHello!'
+  Test_Message: '<! prefix:"false" !>&eHello!'
   ```
 
 * Sound: Plays a specified sound to the message receiver.  
   Navigate to the [Sound](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html) page for a list of all sound names.
   ```yaml
-  Test_Message: '{message: ~sound: ENTITY_PLAYER_LEVEL_UP;}&eHello!'
-  ```
-
-* **Fade In**, **Stay**, **Fade Out**. Sets how long in ticks it takes _(for TITLES type only)_ for the message to appear and disappear.  
-  If message with a **TITLES** type missing these options, it won't be displayed.
-  ```yaml
-  Test_Message: '{message: ~type: TITLES; ~fadeIn: 10; ~stay: 30; ~fadeOut: 20;}&eHello!'
+  Test_Message: '<! sound:"ENTITY_PLAYER_LEVEL_UP" !>&eHello!'
   ```
 
 # JSON Formatting
@@ -37,61 +35,73 @@ For almost every message (except a few special ones) you can apply custom JSON f
 Use the following pattern somewhere in message to apply JSON formatting: 
  
 ```yaml
-Sample message with a custom {json: ~text: YOUR TEXT HERE; ~option1: value; ~option2: value;}
+Sample message with <? option1:"value" option2:"value" ?>Custom Text</>
 ```
 
-Where `text` is your text to which you want apply the JSON formatting. It's necessary option.  
-Where `option1` and `option2` are option names, and `value` is option value. Note, that every option starts with a **tilde (~)** prefix and ends with a **semicolon (;)**.  
+Note, that options are inside the **\<? ?>** tag, then **your text**, and closing **</>** tag.
+
+Where `option1` and `option2` are option names, and `value` is option value. Note, that every option value must be in **quotes (double " ", or single ones ' ')**. For YAML files it's more clear to use double quotes, as they don't have to be escaped like single ones.
+
 You can use only one **Hover** and **Click** options for each JSON element.
 
-**JSON Hover Options:**
+**Hover Options:**
 * **Show Text**. Shows a text when you hover cursor over the message.  
-  Use \| to break the line.
+  Use **<newline>** tag to break the line.
   ```yaml
-  Test_Message: '{json: ~text: &eHello!; ~showText: &eHover Text|&aLine 1|&bLine 2;}'
+  Test_Message: '<? show_text:"&eHover Text<newline>&aLine 1<newline>&bLine 2" ?>&e&lHello!</>'
   ```
 
 * **Show Item**. Displays itemstack info/meta when you hover cursor over the message.  
   **Note:** You need a **Base64** value of the item stack to display it. In this example we used base64 value of the Air item. 
   ```yaml
-  Test_Message: '{json: ~text: &eItem; ~showItem: k00010004qb4006mqqbeclhn4ob6egt62qbi0400agrfeln78080;}'
+  Test_Message: '<? show_item:"k00010004qb4006mqqbeclhn4ob6egt62qbi0400agrfeln78080" ?>&e&lAir Item</>'
   ```
 
-**JSON Click Options:**
-* **Run Command**. Force player to run a command <s>or send a chat message</s> (No longer works since 1.19).  
-  To make it run a command, add a slash / to it. <s>Otherwise a chat message will be sent.</s>
+**Click Options:**
+* **Run Command**. Force player to run a /command <s>or send a chat message</s> (No longer works since 1.19).  
   ```yaml
-  Test_Message: '{json: ~text: &eClick Me!; ~runCommand: /spawn;}'
+  Test_Message: '<? run_command:"/spawn" ?>&bClick me to /spawn!</>'
   ```
 
 * **Suggest Command**. Insert text into the player's chat box.
   ```yaml
-  Test_Message: '{json: ~text: &eClick Me!; ~suggestCommand: /spawn;}'
+  Test_Message: '<? suggest_command:"/spawn" ?>&bClick me to /spawn!</>'
   ```
 
 * **Open URL**. Promts the player to open specified link.  
   **Note:** Make sure your link starts with `www` or `http(s)://` otherwise it will not work!
   ```yaml
-  Test_Message: '{json: ~text: &eOpen Link!; ~openUrl: http://google.com/;}'
+  Test_Message: '<? open_url:"http://google.com/" ?>&bClick to &lGoogle</>'
   ```
 
 * **Copy to Clipboard**. Copies text to player's clipboard.
   ```yaml
-  Test_Message: '{json: ~text: &eCopy Text!; ~copyToClipboard: Some copied text...;}'
+  Test_Message: '<? copy_to_clipboard:"Text to be copied" ?>&bCopy Text!</>'
+  ```
+
+**Other Options:**
+* **Font**. Sets a font for the selected text.
+  ```yaml
+  Test_Message: '<? font:"uniform" ?>Uniform Text Font</>'
+  ```
+
+* **Insertion**. Sets a font for the selected text.
+  ```yaml
+  Test_Message: '<? font:"uniform" ?>Uniform Text Font</>'
   ```
 
 # Split Message into Lines
-You can split messages into multiple lines and vice versa - set multi-line messages to a single line. This can be done through two ways: Adding the line breaker `/n`, and using the YAML list syntax.
+You can split messages into multiple lines and vice versa - set multi-line messages to a single line. This can be done through two ways: Adding the line breaker `\n`, and using the YAML list syntax.
 
 **Let's consider an example:**
 ```yaml
-Test_Message: '{message: ~type: TITLES; ~fadeIn: 10; ~stay: 30; ~fadeOut: 20;}&eHello! /n &7Have a nice day!'
+Test_Message: '<! titles:"10:30:20" !>&eHello! \n &7Have a nice day!'
 ```
-Here we used the line breaker `/n`, spaces will be trimmed, and on plugin load it will be converted to a list like this:
+Here we used the line breaker `\n`, spaces will be trimmed, and on plugin load it will be converted to a list like this:
 
 ```yaml
 Test_Message:
-  - '{message: ~type: TITLES; ~fadeIn: 10; ~stay: 30; ~fadeOut: 20;}'
+  - '<! titles:"10:30:20" !>'
   - '&eHello!'
   - '&7Have a nice day!'
 ```
