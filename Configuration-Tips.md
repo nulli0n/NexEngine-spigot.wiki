@@ -1,7 +1,13 @@
-# HEX Colors
+# HEX Colors & Gradients
 To include a hex color in your text or message, simply put the hex color code, like `#FF00FF`:
 ```yaml
 Example_Message_2: '#ff00ffHello!'
+```
+
+To include a hex gradient, follow the pattern: `<gradient:START_COLOR>Text to apply gradient on</gradient:END_COLOR>`.
+Example:
+```yaml
+Example_Message: '<gradient:#ff0000>Text to apply gradient on</gradient:#00ff00>'
 ```
 
 # Command Sections
