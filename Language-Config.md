@@ -24,7 +24,7 @@ Use the following pattern before the message to set options: `<! option1:"value"
   Test_Message: '<! prefix:"false" !>&eHello!'
   ```
 
-* Sound: Plays a specified sound to the message receiver.  
+* **Sound**: Plays a specified sound to the message receiver.  
   Navigate to the [Sound](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html) page for a list of all sound names.
   ```yaml
   Test_Message: '<! sound:"ENTITY_PLAYER_LEVEL_UP" !>&eHello!'
@@ -46,7 +46,7 @@ You can use only one **Hover** and **Click** options for each JSON element.
 
 **Hover Options:**
 * **Show Text**. Shows a text when you hover cursor over the message.  
-  Use **<newline>** tag to break the line.
+  Use **\<newline>** tag to break the line.
   ```yaml
   Test_Message: '<? show_text:"&eHover Text<newline>&aLine 1<newline>&bLine 2" ?>&e&lHello!</>'
   ```
