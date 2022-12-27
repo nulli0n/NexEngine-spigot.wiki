@@ -85,9 +85,9 @@ You can use only one **Hover** and **Click** options for each JSON element.
   Test_Message: '<? font:"uniform" ?>Uniform Text Font</>'
   ```
 
-* **Insertion**. Sets a font for the selected text.
+* **Insertion**.
   ```yaml
-  Test_Message: '<? font:"uniform" ?>Uniform Text Font</>'
+  Test_Message: '<? insertion:"Text to insert" ?>Click to Insert</>'
   ```
 
 # Split Message into Lines
