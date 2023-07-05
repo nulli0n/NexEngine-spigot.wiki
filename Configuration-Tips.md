@@ -11,14 +11,14 @@ Example_Message: '<gradient:#ff0000>Text to apply gradient on</gradient:#00ff00>
 ```
 
 # Command Sections
-Command sections allows you to execute your custom commands. If commands are supposed to be executed on/per a player, use `%player_name%` placeholder for a player name, or any placeholder from **PlaceholderAPI**. To execute a command by the server, add the `[CONSOLE]` prefix to it.
+Command sections allows you to execute your custom commands. If commands are supposed to be executed on/per a player, use `%player_name%` placeholder for a player name, or any placeholder from **PlaceholderAPI**. All commands executed from server console.
 
 _(Command sections are marked as **[COMMAND]** in the config comments.)_
 
 ```yaml
 Commands_Section:
-  - '[CONSOLE] say Hello all from %player_name%!' # Command will be dispatched by the server.
-  - 'spawn' # Command will be dispatched by the player.
+  - 'say Hello all from %player_name%!'
+  - 'spawn %player_name%'
 ```
 
 # Scalable Sections
@@ -123,4 +123,56 @@ _(Item sections are marked as **[ITEM]** in config comments.)_
     Item_Flags:
       - HIDE_ATTRIBUTES
       - HIDE_ENCHANTS
+  ```
+
+# Particle Sections
+First of all, all valid particle names you can find here: [Particle](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Particle.html).  
+But some particles requires additional data to work properly:
+
+* **BLOCK_CRACK**: Block [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) data.
+  ```yaml
+  Particle:
+    Name: BLOCK_CRACK
+    Material: SAND
+  ```
+* **BLOCK_DUST**: Block [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) data.
+  ```yaml
+  Particle:
+    Name: BLOCK_CRACK
+    Material: SAND
+  ```
+* **BLOCK_MARKER**: Block [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) data.
+  ```yaml
+  Particle:
+    Name: BLOCK_CRACK
+    Material: SAND
+  ```
+* **FALLING_DUST**: Block [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) data.
+  ```yaml
+  Particle:
+    Name: BLOCK_CRACK
+    Material: SAND
+  ```
+* **ITEM_CRACK**: Item data (see above).
+  ```yaml
+  Particle:
+    Name: ITEM_CRACK
+    Item:
+      Material: APPLE
+      Custom_Model_Data: 10015
+  ```
+* **DUST_COLOR_TRANSITION**: Dust transition options.
+  ```yaml
+  Particle:
+    Name: DUST_COLOR_TRANSITION
+    Color_From: 255,0,0
+    Color_To: 0,255,0
+    Size: 1.0
+  ```
+* **REDSTONE**: Dust options.
+  ```yaml
+  Particle:
+    Name: REDSTONE
+    Color: 255,0,0
+    Size: 1.5
   ```
