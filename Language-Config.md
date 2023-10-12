@@ -34,6 +34,7 @@ Use the following pattern before the message to set options: `<! option1:"value"
 
 * **Prefix**. Sets if message will have a plugin prefix.  
   By default, every message will have a plugin prefix until you set prefix option to false.
+  Allowed values: `true`, `false`.
   ```yaml
   Test_Message: '<! prefix:"false" !>&eHello!'
   ```
@@ -42,6 +43,12 @@ Use the following pattern before the message to set options: `<! option1:"value"
   Navigate to the [Sound](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html) page for a list of all sound names.
   ```yaml
   Test_Message: '<! sound:"ENTITY_PLAYER_LEVEL_UP" !>&eHello!'
+  ```
+
+* **PAPI**: Tells plugin to use PlaceholderAPI placeholders in the message.  
+  Allowed values: `true`, `false`.
+  ```yaml
+  Test_Message: '<! papi:"true" !>Hello, %player_name%. Your balance: $%vault_eco_balance_formatted%.'
   ```
 
 # JSON Formatting
