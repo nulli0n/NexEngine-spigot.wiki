@@ -3,20 +3,6 @@ Each plugin depends on NexEngine has a `/lang/` folder with configs of translata
 # Creating Language
 To create a new language config, use the following filename pattern: `messages_` + your language code. For example, `messages_ru.yml`. Then, in plugin **config.yml** in `Plugin.Language` option set your language code, `ru` in this example. 
 
-# Custom Placeholders
-In the messages config, it's possible to create your own placeholders for internal usage. Add the following section at a top of the messages config:
-```yaml
-Placeholders:
-  # Placeholder: 'Text'
-  <sl_gray>: '#b3b6b1'
-  <sl_dark_gray>: '#6c6c62'
-  <sl_yellow>: '#fff35d'
-  <sl_orange>: '#b3ff5d'
-```
-Now, we can use `<sl_gray>`, `<sl_yellow>`, `<sl_orange>` placeholders in all our messages that will give us predefined colors!
-
-**Note:** Placeholder will be the same as you put it in placeholder section. So make sure to add some brackets to it for best results and avoid regular word replacing.
-
 # Message Options
 For almost every message (except a few special ones) you can set options to change it for your needs.  
 Use the following pattern before the message to set options: `<! option1:"value" option2:"value" !>`, Where `option1` and `option2` are option names, and `value` is option value. Note, that every option value must be in **quotes (double " ", or single ones ' ')**. For YAML files it's more clear to use double quotes, as they don't have to be escaped like single ones.
